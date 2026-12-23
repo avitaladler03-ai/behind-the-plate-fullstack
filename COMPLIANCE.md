@@ -10,7 +10,7 @@ Sources: the lecturer's L09 slides, Part B (B0 to B5 and the submission slides),
 | B0 | private repository `l09-fullstack-PAIR` | L10: individual, public or shared with the lecturer | Deliberate adaptation |
 | B1 | Hebrew RTL page, CSS in the file, no external libraries | `site/index.html`; images and fonts are local assets | Verified complete |
 | B1 | title "My agent", nickname, field, future agent, 3 tools | section "הסוכן שלי": name אביטל, purpose, 3 tools. The page title is the restaurant's, and the field of study is left out by my choice | Deliberate adaptation |
-| B1 | site deployed, opens on a phone on mobile data (partner's phone) | my own phone; screen 01 was taken on Wi-Fi (screen 04 shows the same phone on mobile data) | Deliberate adaptation |
+| B1 | site deployed, opens on a phone on mobile data (partner's phone) | my own phone on 4G; screen 01 | Deliberate adaptation |
 | B1, L10 | hosted on Cloudflare Pages `pages.dev` | behind-the-plate.pages.dev | Verified complete |
 | B2 | Worker with 3 dishes, `?dish=N` returns dish, nuts, one-line Hebrew answer | `worker/worker.js`; screen 02; tests | Verified complete |
 | B2 | Hebrew error for an unknown dish; `Access-Control-Allow-Origin: *` | tests, live checks | Verified complete |

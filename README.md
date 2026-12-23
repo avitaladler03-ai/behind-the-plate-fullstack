@@ -17,7 +17,7 @@ Both are permanent deployments and stay up when my laptop is off.
 ## Screenshots
 
 ### 1. The public website on a physical phone
-<img src="screens/01-phone-homepage.webp" width="300" alt="Homepage on a phone, address behind-the-plate.pages.dev">
+<img src="screens/01-phone-homepage.jpg" width="300" alt="Homepage on a phone, address behind-the-plate.pages.dev">
 
 ### 2. The Worker's JSON answer
 ![JSON returned by ?dish=1](screens/02-worker-json.png)
