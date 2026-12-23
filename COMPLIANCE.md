@@ -16,7 +16,7 @@ Sources: the lecturer's presentation `L09-Servers-Tunnels-Fullstack_slides`, Par
 | 8 | slide 32 | nickname | `site/index.html` | "אביטל" | agent section | Pass |
 | 9 | slide 32 | what my future AI agent will do | `site/index.html` | transparency chef, purpose stated | agent section | Pass |
 | 10 | slide 32 | 3 tools it would need | `site/index.html` | three listed | tests | Pass |
-| 11 | slide 32 | **field of study**, and the agent's work "for my field" | `site/index.html` | **not shown: withheld by my choice** | | **Not met** |
+| 11 | slide 32 | field of study, and the agent's work for that field | `site/index.html` | "ניהול טכנולוגיה" in the About the Project section, with the three tools tied to information systems, process automation and digital service management | agent section, live page | Pass |
 | 12 | slide 32, L10 | public site (L10: `pages.dev`) | `site/` | 200 | behind-the-plate.pages.dev | Pass |
 | 13 | slide 32 | opens on a phone on mobile data | n/a | 4G indicator visible | screen 01 | Pass |
 | 14 | slide 33, L10 | Worker (`export default { fetch }`), 3 dishes with Hebrew names, on `workers.dev` | `worker/worker.js` | 200 | live URL | Pass |
@@ -39,11 +39,11 @@ Sources: the lecturer's presentation `L09-Servers-Tunnels-Fullstack_slides`, Par
 | 31 | slides 36, 40, L10 | no secrets or `cloudflared.exe` in the repository or history | all | no matches | history scan | Pass |
 | 32 | slide 40, L10 | both addresses live for grading | n/a | 200 at the time of the audit | live checks | Pass |
 | 33 | L10 | explanations, analysis and insights in the README | `README.md` | present | README | Pass |
-| 34 | L10 | PDF on the lecturer's template: code, self grade, repository link | outside the repository | rendered and checked | PDF | Pass |
+| 34 | L10 | PDF on the lecturer's blank template: code, self grade, repository link, student details | outside the repository | rendered and checked; the ID card field is typed by the student | PDF | Student step |
 
-**33 of 34 pass.** The open item is number 11.
+**33 of 34 pass.** Number 34 is complete once the student types the ID card number into the form.
 
-Still for me to do: upload the PDF to Moodle. Slides 39 and 40 give 26 December 2026, 23:59, as the class exercise deadline.
+Still for the student: that field, and the Moodle upload. Where the slides differ from the L10 instructions (deadline and submission details), the L10 instructions apply.
 
 ## Replaced by the L10 instructions, or not applicable
 

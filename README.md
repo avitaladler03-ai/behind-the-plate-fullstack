@@ -52,6 +52,10 @@ The page holds no ingredient data used for answering: every answer comes from th
 
 Stack: plain HTML, CSS and JavaScript with no framework and no build step; one Worker file; Wrangler for deployment. Three dishes and eight question types do not justify more.
 
+## Why this is a Technology Management project
+
+The digital chef is a small digital service. Its three proposed tools map to the field: the recipe book is an **information system**, the preference and allergen check is **process automation**, and the diner to kitchen channel is **digital service management**, something to design, measure and improve.
+
 ## API
 
 `GET` only, except the counter. All responses are UTF-8 JSON with `Access-Control-Allow-Origin: *`.
@@ -125,7 +129,7 @@ All times 23 December 2026, Israel time.
 - `.gitignore` excludes `cloudflared.exe`, other executables, `.env`, `.dev.vars`, key files, logs and submission documents.
 - The Worker validates input, allows only the listed methods and returns no internal error details.
 - The page writes server text with `textContent`, not `innerHTML`, for answers.
-- The site shows my first name only. The Worker subdomain is my account name.
+- The site shows my first name only, and my field of study (Technology Management) in the "About the project" section. The Worker subdomain is my account name.
 - The wildcard CORS header is deliberate: the data is public and read-only.
 
 ## Run it yourself
