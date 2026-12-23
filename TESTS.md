@@ -45,3 +45,21 @@ Two independent AI reviewer agents checked the project before publication. Both 
 | brand name wrapped badly on the tunnel page; invalid ARIA label | fixed |
 | image description named a herb that is not in the recipe | fixed |
 | compliance wording about mobile data and the pre-push scan | corrected |
+
+## Final audit run
+
+```text
+cloudflared version 2026.12.2 (built 2026-12-17T05:15 UTC)
+SHA-256 6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264 (equals the release asset digest)
+git 2.56.1 | Python 3.13.2 | uv 0.13.10 | Node 26.13.0
+
+?dish=1  200  nuts boolean true   ACAO *
+?dish=2  200  nuts boolean false  ACAO *
+?dish=3  200  nuts boolean true   ACAO *
+?dish=4  404  Hebrew error        ACAO *
+
+Tunnel restart: https://grip-skills-former-immunology.trycloudflare.com
+  new address 200, old address 530, after closing 530
+```
+
+Suites rerun after the last change: 52 unit, 46 browser (local), 46 browser (live), no failures.
