@@ -19,8 +19,8 @@ Sources: the lecturer's L09 slides, Part B (B0 to B5 and the submission slides),
 | B3 | `diagram.md` with a Mermaid round trip | [diagram.md](diagram.md) | Verified complete |
 | B4 | `local/hello.html` with the phrase and a JavaScript clock | `local/hello.html` | Verified complete |
 | B4 | server on 8080, quick tunnel, opened on a phone on mobile data | screen 04 | Verified complete |
-| B4 | close: page unavailable; restart: new address | screen 05b; README "Tunnel" | Verified complete |
-| B5, L10 | five screenshots in `screens/`, in the README | 01, 02, 03, 04, 05b | Verified complete |
+| B4 | close: page unavailable; restart: new address | screens 05 and 05b; README "Tunnel" | Verified complete |
+| B5, L10 | five screenshots in `screens/`, in the README | 01, 02, 03, 04, 05 | Verified complete |
 | B5 | README: both URLs, tunnel address and time, an error and fix, what I would never expose | [README.md](README.md) | Verified complete |
 | B5 | `ai-usage.md` | [ai-usage.md](ai-usage.md) | Verified complete |
 | B5, L10 | no secrets and no `cloudflared.exe` in the repository or its history | local git history scanned; rechecked after the push | Verified complete |

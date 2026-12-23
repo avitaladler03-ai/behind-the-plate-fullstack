@@ -31,9 +31,11 @@ Both are permanent deployments and stay up when my laptop is off.
 The same page from a computer: [04b](screens/04b-secret-kitchen-tunnel-desktop.png).
 
 ### 5. The same address after the tunnel was closed
-![Cloudflare Error 1033 on the same address](screens/05b-tunnel-closed-desktop.png)
+<img src="screens/05-phone-tunnel-closed.jpg" width="300" alt="Cloudflare Error 1033 on the same address, phone on 4G">
 
-The local server was still running at that moment:
+On mobile data, at 22:46. The same error from a computer: [05b](screens/05b-tunnel-closed-desktop.png).
+
+The local server was still running after the tunnel was closed (captured 22:41):
 
 ![localhost still serving the page](screens/06-localhost-still-up.png)
 
@@ -100,6 +102,8 @@ All times 23 December 2026, Israel time.
 | 22:37 | tunnel closed, server left running | public: 530 (Error 1033); localhost: 200 |
 | 22:39 | tunnel restarted: `https://grip-skills-former-immunology.trycloudflare.com` | new address 200, old address still 530 |
 | 22:39 | closed again | 530 |
+| 22:46 | old address reloaded on my phone, 4G | Error 1033 |
+| after 22:46 | local server stopped | experiment complete |
 
 **Hosting versus tunnel.** With Pages and Workers the code is copied to Cloudflare, gets a fixed address and runs without my laptop. With a quick tunnel nothing is uploaded: `cloudflared` opens an outbound connection, Cloudflare forwards visitors through it to the laptop, and the random address dies with the process. Hosting suits something people should find later; a tunnel suits showing something for a few minutes.
 

@@ -22,7 +22,7 @@ The browser suite covers: structure and RTL; the nut button for each dish (one r
 | `DELETE /` | 405 with `Allow` | as expected |
 | Site and nut button on a physical phone | page and answer shown | screens 01, 03 |
 | Tunnel page on a phone over 4G | page and clock shown | screen 04 |
-| Old tunnel address after closing | unavailable | 530, Error 1033, screen 05b |
+| Old tunnel address after closing | unavailable | 530, Error 1033, screens 05 (phone, 4G) and 05b |
 | localhost after closing the tunnel | 200 | screen 06 |
 | Tunnel restart | new address, old one stays dead | as expected |
 
