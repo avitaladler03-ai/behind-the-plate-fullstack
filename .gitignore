@@ -1,0 +1,28 @@
+# Downloaded tools: never committed
+cloudflared.exe
+*.exe
+
+# Secrets and private configuration
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+credentials*.json
+.cloudflared/
+.wrangler/
+
+# Lecturer material and personal submission files
+*.zip
+*slides*.html
+submission/
+*.docx
+*.pdf
+
+# Temporary and generated
+*.log
+node_modules/
+__pycache__/
+.claude/
+Thumbs.db
+desktop.ini
