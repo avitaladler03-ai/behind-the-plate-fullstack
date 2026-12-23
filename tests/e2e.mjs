@@ -78,7 +78,7 @@ const shot = async (name, selector) => {
   if (!SHOTS) return;
   mkdirSync(SHOTS, { recursive: true });
   if (selector) await evaluate(`document.querySelector('${selector}').scrollIntoView({behavior:'instant'})`);
-  await sleep(600);
+  await sleep(name.endsWith("hero") ? 2800 : 700);
   const { data } = await send("Page.captureScreenshot", { format: "png" });
   writeFileSync(join(SHOTS, `${name}.png`), Buffer.from(data, "base64"));
 };
@@ -103,6 +103,7 @@ try {
   check("all navigation links have a target", await evaluate("[...document.querySelectorAll('nav a')].every(a=>document.querySelector(a.getAttribute('href')))"));
   check("five navigation links", await evaluate("document.querySelectorAll('nav a').length===5"));
   check("agent section lists three tools", await evaluate("document.querySelectorAll('.tools li').length===3"));
+  check("ask-the-chef panels collapsed by default", await evaluate("[...document.querySelectorAll('.ask')].every(d=>!d.open)"));
   check("behind-the-scenes collapsed by default", await evaluate("!document.getElementById('behind-details').open"));
   check("every select has a label", await evaluate("[...document.querySelectorAll('select')].every(s=>s.labels.length===1)"));
   check("Hebrew web font loaded", await evaluate("document.fonts.ready.then(()=>document.fonts.check('700 20px Frank','אבג'))"));
@@ -145,33 +146,51 @@ try {
   await evaluate("document.getElementById('behind-link').click()");
   check("navigation link opens behind the scenes", await evaluate("document.getElementById('behind-details').open"));
 
-  await evaluate("document.querySelector('#ask-1 .send').focus()");
+  await evaluate("document.getElementById('ask-1').open = true; document.querySelector('#ask-1 .send').focus()");
   check("send button is keyboard focusable", await evaluate("document.activeElement.classList.contains('send')"));
   check("no console errors in normal use", consoleErrors.length === 0, consoleErrors.join(" ; "));
 
-  for (const [w, h] of [[320, 700], [360, 780], [390, 844], [768, 1024], [1280, 800]]) {
+  await viewport(390, 844, true);
+  await open();
+  const burger = "document.querySelector('.burger')";
+  check("mobile: links hidden behind a hamburger button", await evaluate(`getComputedStyle(document.getElementById('nav')).visibility==='hidden' && getComputedStyle(${burger}).display!=='none'`));
+  await evaluate(`${burger}.click()`);
+  await sleep(500);
+  check("mobile: hamburger opens the menu", await evaluate(`getComputedStyle(document.getElementById('nav')).visibility==='visible' && ${burger}.getAttribute('aria-expanded')==='true'`));
+  await shot("mobile-nav");
+  await evaluate("document.querySelector('nav a[href=\"#ask-1\"]').click()");
+  await sleep(500);
+  check("mobile: choosing a link closes the menu and opens ask-the-chef", await evaluate(`${burger}.getAttribute('aria-expanded')==='false' && document.getElementById('ask-1').open`));
+  await evaluate(`${burger}.click()`);
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", windowsVirtualKeyCode: 27 });
+  check("mobile: Escape closes the menu", await evaluate(`${burger}.getAttribute('aria-expanded')==='false'`));
+
+  for (const [w, h] of [[320, 700], [360, 780], [390, 844], [768, 1024], [1440, 900]]) {
     await viewport(w, h, w < 700);
     await open();
     await evaluate("document.querySelector('#ask-2 .send').click()");
     await waitFor("document.querySelector('#ask-2 .journey').dataset.state==='answered'");
     await evaluate("document.getElementById('behind-details').open = true");
     const overflow = await evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth");
-    const wide = await evaluate("[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width && !e.closest('.skip,.sr-only') && (r.right>innerWidth+1||r.left<-1)}).slice(0,4).map(e=>e.tagName+'.'+e.className).join(' ')");
+    const wide = await evaluate("[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width && !e.closest('.skip,.sr-only,.hero > img,figure img') && (r.right>innerWidth+1||r.left<-1)}).slice(0,4).map(e=>e.tagName+'.'+e.className).join(' ')");
     check(`no horizontal overflow at ${w}px`, overflow <= 0 && !wide, wide);
   }
 
   if (SHOTS) {
-    for (const [prefix, w, h] of [["desktop", 1280, 800], ["mobile", 390, 844]]) {
+    for (const [prefix, w, h] of [["desktop", 1440, 900], ["tablet", 768, 1024], ["mobile", 390, 844]]) {
       await viewport(w, h, w < 700);
       await open();
       await evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')");
       await shot(`${prefix}-hero`);
       await shot(`${prefix}-story`, "#story");
-      await shot(`${prefix}-menu`, "[data-dish=\"2\"]");
+      await shot(`${prefix}-menu`, "[data-dish=\"1\"]");
+      await shot(`${prefix}-menu2`, "[data-dish=\"2\"]");
+      await evaluate("document.getElementById('ask-2').open = true");
       await evaluate("document.querySelector('#ask-2 .send').click()");
       await waitFor("document.querySelector('#ask-2 .journey').dataset.state==='answered'");
-      await shot(`${prefix}-ticket`, "#ask-2 .journey");
-      await shot(`${prefix}-chef`, ".chef");
+      await shot(`${prefix}-ticket`, "#ask-2 .send");
+      await evaluate("document.getElementById('behind-details').open = true");
+      await shot(`${prefix}-chef`, "#behind");
       await shot(`${prefix}-footer`, "footer");
     }
   }

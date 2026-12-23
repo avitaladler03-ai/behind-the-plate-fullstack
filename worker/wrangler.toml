@@ -1,0 +1,10 @@
+name = "behind-the-plate-kitchen"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Visit counter (bonus). The namespace id is an identifier, not a secret.
+[[kv_namespaces]]
+binding = "VISITS"
+id = "aed6af90609148578f9797b160982dc7"

@@ -2,168 +2,204 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BEHIND THE PLATE · הסוכן שלי במטבח</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEHIND THE PLATE · מסעדה ים־תיכונית</title>
 <meta name="description" content="מסעדה ים־תיכונית בדיונית: שואלים את המטבח ומגלים מה יש מאחורי הצלחת.">
-<meta name="theme-color" content="#2c351f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232c351f'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23c9ab6d' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f6f1e7'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#252B23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23252b23'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23b49b75' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f8f5ef'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <style>
 @font-face { font-family: "Frank"; src: url("assets/frank-hebrew.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Frank"; src: url("assets/frank-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
 
 :root {
-  --cream: #f6f1e7; --paper: #fffdf7; --beige: #e9e0cc; --line: #d6c9ac;
-  --olive: #46542f; --olive-deep: #2c351f; --ink: #262a1e; --muted: #5c5f4f;
-  --gold: #c9ab6d; --gold-ink: #7a5d24; --bad: #8f2d1c;
-  --serif: "Frank", "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --olive: #252B23; --ivory: #F8F5EF; --gold: #B49B75; --charcoal: #292724;
+  --gold-ink: #7C6440; --muted: #565249; --hair: rgb(41 39 36 / .16); --bad: #8A3324;
+  --serif: "Frank", "David", "Times New Roman", serif;
   --sans: "Assistant", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 1.0625rem/1.75 var(--sans); }
-img { max-width: 100%; display: block; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.2; margin: 0; }
-h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
-h3 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
-a { color: var(--olive); }
-:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
-.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
-.eyebrow { margin: 0 0 .5rem; color: var(--gold-ink); font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; top: -5rem; inset-inline-start: 1rem; z-index: 20; background: var(--paper); padding: .5rem 1rem; }
+body { margin: 0; background: var(--ivory); color: var(--charcoal); font: 400 1.02rem/1.8 var(--sans); }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(74rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.kicker { margin: 0 0 1rem; font-size: .78rem; font-weight: 600; letter-spacing: .2em; color: var(--gold-ink); }
+.skip { position: absolute; top: -5rem; inset-inline-start: 1rem; z-index: 40; background: var(--ivory); color: var(--charcoal); padding: .5rem 1rem; }
 .skip:focus { top: .5rem; }
 
 /* navigation */
-.bar { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .6rem; }
-.wordmark { display: flex; align-items: center; gap: .6rem; direction: ltr; text-decoration: none; color: var(--olive-deep); font: 700 1.05rem var(--serif); letter-spacing: .18em; }
-.wordmark svg { width: 2rem; height: 2rem; }
-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
-nav a { display: inline-block; padding-block: .35rem; text-decoration: none; color: var(--ink); font-size: .98rem; border-bottom: 2px solid transparent; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 30; color: var(--ivory); transition: background-color .35s, box-shadow .35s; }
+.bar.solid, .bar.open { background: var(--olive); box-shadow: 0 1px 0 rgb(180 155 117 / .3); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; width: calc(100% - 2 * var(--gutter)); max-width: none; }
+.wordmark { direction: ltr; text-decoration: none; font: 400 .9rem var(--serif); letter-spacing: .32em; transition: opacity .35s; white-space: nowrap; }
+.bar:not(.solid):not(.open) .wordmark { opacity: 0; visibility: hidden; }
+nav ul { display: flex; gap: 2rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding-block: .5rem; text-decoration: none; font-size: .9rem; font-weight: 400; border-bottom: 1px solid transparent; transition: border-color .25s; }
 nav a:hover { border-color: var(--gold); }
+.burger { display: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 1.4rem; height: 1px; margin-inline: auto; background: currentColor; transition: transform .3s; }
+.burger span::before, .burger span::after { content: ""; position: relative; }
+.burger span::before { top: -7px; }
+.burger span::after { top: 6px; }
+.burger[aria-expanded="true"] span { background: transparent; }
+.burger[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); background: var(--ivory); }
+.burger[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); background: var(--ivory); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1fr 1.15fr; min-height: min(84vh, 46rem); background: var(--olive-deep); color: var(--cream); }
-.hero-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 6vw, 5.5rem); }
-.hero h1 { direction: ltr; text-align: right; font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: .05em; line-height: 1.02; }
-.hero h1 span { display: block; white-space: nowrap; }
-.tagline { direction: ltr; margin: 1.1rem 0 0; color: var(--gold); font: italic 400 1.5rem var(--serif); }
-.hero-copy { margin: 2rem 0 1.5rem; max-width: 26rem; font-size: 1.2rem; }
-.rule { width: 5rem; border: 0; border-top: 1px solid var(--gold); margin: 1.5rem 0 0; }
-.hero figure { margin: 0; position: relative; min-height: 18rem; background: var(--beige); }
-.hero figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; color: var(--ivory); text-align: center; background: var(--olive); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; animation: settle 2.4s ease-out both; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgb(22 22 18 / .5); }
+.hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 5rem var(--gutter) 4rem; animation: rise 1.2s .15s ease-out both; }
+.hero .kicker { color: #D9C6A3; }
+.hero h1 { direction: ltr; text-shadow: 0 1px 24px rgb(0 0 0 / .35); font-size: clamp(2.1rem, 5.4vw, 4.25rem); letter-spacing: .14em; text-transform: uppercase; }
+.hero h1 span { display: inline-block; margin-inline: .18em; }
+.hero .tagline { direction: ltr; margin: .9rem 0 0; font: italic 400 clamp(1.05rem, 2vw, 1.35rem) var(--serif); color: #D9C6A3; }
+.hero hr { width: 3rem; margin: 1.75rem 0; border: 0; border-top: 1px solid var(--gold); }
+.hero-copy { max-width: 24rem; margin-bottom: 2rem; font-size: 1.1rem; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 2rem; }
+.cta { display: inline-block; padding: .8rem 2.4rem; border: 1px solid var(--gold); background: rgb(180 155 117 / .22); text-decoration: none; font-weight: 400; letter-spacing: .06em; transition: background-color .25s, color .25s; }
+.cta:hover { background: var(--gold); color: var(--olive); }
+.text-link { text-underline-offset: .45em; text-decoration-color: var(--gold); font-weight: 400; }
+@keyframes settle { from { transform: scale(1.06); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
-button, .button { font: 700 1rem var(--sans); min-height: 3rem; padding: .55rem 1.5rem; border: 1px solid var(--olive); border-radius: 2px; background: var(--olive); color: var(--paper); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-button:hover:not(:disabled) { background: var(--olive-deep); }
-button:disabled { opacity: .6; cursor: progress; }
-button.outline { background: transparent; color: var(--olive-deep); }
-button.outline:hover:not(:disabled) { background: var(--beige); }
-.button.gold { background: var(--gold); border-color: var(--gold); color: var(--olive-deep); }
-
-section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+section { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
 
 /* story */
-.story .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
-.story p { margin: 0 0 1rem; max-width: 36rem; }
-.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.values li { border-top: 1px solid var(--olive); padding-top: .75rem; font: 700 1.2rem/1.35 var(--serif); }
-.values span { display: block; margin-top: .35rem; font: 400 .95rem/1.6 var(--sans); color: var(--muted); }
+.story .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 8vw, 8rem); align-items: center; }
+.story p { max-width: 30rem; }
+.story h2 { margin-bottom: 1.75rem; }
+.story figure { margin: 0; }
+.story figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.values { margin: 2.5rem 0 0; padding: 0; list-style: none; max-width: 30rem; }
+.values li { display: flex; gap: 1.5rem; align-items: baseline; padding-block: .85rem; border-top: 1px solid var(--hair); }
+.values b { min-width: 6rem; font: 400 1.2rem var(--serif); color: var(--gold-ink); }
 
 /* menu */
-.menu { background: var(--paper); border-block: 1px solid var(--line); }
-.menu-head { text-align: center; margin-bottom: 3.5rem; }
-.dish { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; padding-block: 3rem; border-top: 1px solid var(--line); }
+.menu { padding-top: 0; }
+.menu-head { max-width: 34rem; margin: 0 auto clamp(3.5rem, 7vw, 6rem); padding-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--hair); text-align: center; }
+.menu-head p:last-child { margin: 1rem 0 0; color: var(--muted); }
+.dish { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.dish + .dish { margin-top: clamp(4rem, 9vw, 7.5rem); }
+.dish:nth-of-type(even) { grid-template-columns: .85fr 1.15fr; }
 .dish:nth-of-type(even) figure { order: 2; }
-.dish figure { margin: 0; }
-.dish figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); padding: .5rem; background: var(--cream); }
-figcaption { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
-.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--gold); padding-bottom: .5rem; margin-bottom: 1rem; }
-.price { font: 700 1.5rem var(--serif); color: var(--gold-ink); white-space: nowrap; }
-.nut-answer { margin: .9rem 0 0; font: 700 1.2rem/1.5 var(--serif); }
-.nut-answer:empty { margin: 0; }
-.nut-answer[data-state="success"] { border-inline-start: 4px solid var(--olive); padding-inline-start: .8rem; }
-.nut-answer[data-state="error"] { border-inline-start: 4px solid var(--bad); padding-inline-start: .8rem; color: var(--bad); font: 400 1rem/1.6 var(--sans); }
-.nut-answer[data-state="loading"] { color: var(--muted); font: 400 1rem/1.6 var(--sans); }
+.dish figure { margin: 0; overflow: hidden; background: var(--olive); }
+.dish figure img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; transition: transform .9s ease; }
+.dish figure:hover img { transform: scale(1.025); }
+.dish-text { padding-top: clamp(0rem, 2vw, 2rem); }
+.dish h3 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+.price-row { display: flex; align-items: baseline; gap: .9rem; margin-bottom: 1rem; }
+.price-row::after { content: ""; flex: 1; order: 1; border-bottom: 1px dotted var(--gold); }
+.price { order: 2; font: 400 1.25rem var(--serif); color: var(--gold-ink); white-space: nowrap; }
+.description { color: var(--muted); margin-bottom: 1.75rem; }
 
-.ask { margin-top: 2rem; border: 1px solid var(--line); background: var(--cream); padding: 1.25rem; }
-.ask h4 { font-size: 1.35rem; margin-bottom: .75rem; }
-.ask label { display: block; font-size: .9rem; color: var(--muted); }
-.ask select { width: 100%; min-height: 3rem; margin-bottom: .75rem; padding: .4rem .6rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #8d8a72; border-radius: 2px; }
-.ask button { width: 100%; }
+button { font: 400 .95rem var(--sans); cursor: pointer; }
+button:disabled { cursor: progress; opacity: .55; }
+.line-button { min-height: 2.9rem; padding: .55rem 1.6rem; border: 1px solid var(--charcoal); border-radius: 0; background: transparent; color: var(--charcoal); transition: background-color .25s, color .25s; }
+.line-button:hover:not(:disabled) { background: var(--charcoal); color: var(--ivory); }
+.nut-answer { margin: 1rem 0 0; font: 400 1.2rem/1.55 var(--serif); animation: rise .5s ease-out; }
+.nut-answer:empty { margin: 0; }
+.nut-answer[data-state="success"] { padding-inline-start: 1rem; border-inline-start: 1px solid var(--gold); }
+.nut-answer[data-state="loading"] { color: var(--muted); font-size: 1rem; }
+.nut-answer[data-state="error"] { color: var(--bad); font: 400 .95rem/1.6 var(--sans); }
+
+/* ask the chef */
+.ask { margin-top: 2rem; border-block: 1px solid var(--hair); }
+.ask summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; cursor: pointer; list-style: none; }
+.ask summary::-webkit-details-marker { display: none; }
+.ask summary h4 { font-size: 1.3rem; }
+.ask summary::after { content: "+"; font: 300 1.7rem/1 var(--sans); color: var(--gold-ink); transition: transform .3s; }
+.ask[open] summary::after { transform: rotate(45deg); }
+.ask-body { padding-bottom: 1.5rem; }
+.ask label { display: block; font-size: .82rem; color: var(--muted); }
+.ask select { width: 100%; min-height: 3rem; margin: .25rem 0 1rem; padding: .4rem 0; font: 400 1rem var(--sans); color: var(--charcoal); background-color: transparent; border: 0; border-bottom: 1px solid var(--charcoal); border-radius: 0; }
+.send { width: 100%; min-height: 3rem; border: 1px solid var(--olive); border-radius: 0; background: var(--olive); color: var(--ivory); letter-spacing: .04em; transition: background-color .25s; }
+.send:hover:not(:disabled) { background: var(--charcoal); }
 
 /* journey: diner, waiter, kitchen, chef */
-.journey { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.25rem 0 .25rem; padding: 0; list-style: none; }
-.journey li { position: relative; text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.3; }
-.journey li::before { content: ""; position: absolute; top: 1.25rem; right: -50%; width: 100%; border-top: 2px dashed var(--line); }
+.journey { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.75rem 0 .5rem; padding: 0; list-style: none; }
+.journey li { position: relative; text-align: center; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+.journey li::before { content: ""; position: absolute; top: 1.1rem; right: calc(-50% + 1.3rem); width: calc(100% - 2.6rem); border-top: 1px solid var(--hair); }
 .journey li:first-child::before { display: none; }
-.journey i { position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: 0 auto .3rem; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
-.journey svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.journey[data-state="sending"] li::before { border-color: var(--olive); }
-.journey[data-state="sending"] li:nth-child(-n+3) i { border-color: var(--olive); color: var(--olive); }
-.journey[data-state="sending"] li:nth-child(3) i { animation: wait 1s ease-in-out infinite alternate; }
-.journey[data-state="answered"] li::before { border-top-style: solid; border-color: var(--olive); }
-.journey[data-state="answered"] i { background: var(--olive); border-color: var(--olive); color: var(--paper); }
-.journey[data-state="failed"] li:nth-child(-n+2) i { border-color: var(--olive); color: var(--olive); }
+.journey i { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin: 0 auto .3rem; border: 1px solid var(--hair); border-radius: 50%; transition: background-color .3s, color .3s, border-color .3s; }
+.journey svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.journey[data-state="sending"] li::before { border-top: 1px dashed var(--gold-ink); }
+.journey[data-state="sending"] li:nth-child(-n+3) i { border-color: var(--gold-ink); color: var(--gold-ink); }
+.journey[data-state="sending"] li:nth-child(3) i { animation: wait .9s ease-in-out infinite alternate; }
+.journey[data-state="answered"] li::before { border-color: var(--gold); }
+.journey[data-state="answered"] i { background: var(--olive); border-color: var(--olive); color: var(--ivory); }
+.journey[data-state="failed"] li:nth-child(-n+2) i { border-color: var(--charcoal); color: var(--charcoal); }
 .journey[data-state="failed"] li:nth-child(3) i { border-color: var(--bad); color: var(--bad); }
-@keyframes wait { to { background: var(--beige); } }
-.journey-status { text-align: center; font-size: .9rem; color: var(--muted); margin: .25rem 0 0; min-height: 1.6rem; }
-.retry { margin-top: .5rem; width: 100%; }
+@keyframes wait { to { background: rgb(180 155 117 / .3); } }
+.journey-status { min-height: 1.6rem; margin: 0; text-align: center; font-size: .85rem; color: var(--muted); }
+.retry { display: block; margin: .75rem auto 0; }
+.retry[hidden] { display: none; }
 
 /* kitchen ticket */
-.ticket { margin: 1.25rem auto 0; max-width: 24rem; padding: 1.5rem 1.4rem; background: var(--paper); border: 1px solid var(--line); border-block: 3px dotted var(--gold); box-shadow: 0 10px 24px -16px rgb(44 53 31 / .55); text-align: center; }
+.ticket { max-width: 22rem; margin: 1.25rem auto 0; padding: 1.75rem 1.5rem 1.5rem; background: #FFFDF8; text-align: center; box-shadow: 0 18px 40px -24px rgb(37 43 35 / .5), 0 0 0 1px var(--hair); animation: rise .6s ease-out; }
 .ticket[hidden] { display: none; }
-.ticket .brand { direction: ltr; margin: 0; font: 700 .95rem var(--serif); letter-spacing: .2em; }
-.ticket .kind { direction: ltr; margin: 0 0 .75rem; font-size: .7rem; letter-spacing: .3em; color: var(--gold-ink); }
-.ticket dl { margin: 0; text-align: start; border-top: 1px dashed var(--line); }
-.ticket dt { font-size: .75rem; color: var(--muted); margin-top: .6rem; }
-.ticket dd { margin: 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
-.ticket .note { margin: .8rem 0 0; font-size: .72rem; line-height: 1.5; color: var(--muted); text-align: start; }
-.ticket .sign { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px dashed var(--line); font: italic 1.2rem var(--serif); }
+.ticket .brand { direction: ltr; margin: 0; font: 400 .85rem var(--serif); letter-spacing: .28em; }
+.ticket .kind { direction: ltr; margin: .15rem 0 1.1rem; font-size: .62rem; font-weight: 600; letter-spacing: .34em; color: var(--gold-ink); }
+.ticket dl { margin: 0; text-align: start; border-top: 1px dashed var(--gold); }
+.ticket dt { margin-top: .8rem; font-size: .7rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+.ticket dd { margin: 0; font: 400 1.1rem/1.5 var(--serif); }
+.ticket .note { margin: 1rem 0 0; font-size: .7rem; line-height: 1.6; color: var(--muted); text-align: start; }
+.ticket .sign { margin: 1rem 0 0; padding-top: .9rem; border-top: 1px dashed var(--gold); font: italic 400 1.15rem var(--serif); }
 
-/* digital chef */
-.chef { background: var(--beige); }
-.chef .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
-.chef-mark { width: 6rem; height: 6rem; color: var(--olive-deep); margin-bottom: 1rem; }
-.tools { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: tool; }
-.tools li { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding-block: 1rem; border-top: 1px solid #b9ab88; }
-.tools li::before { counter-increment: tool; content: counter(tool, decimal-leading-zero); font: 700 1.4rem var(--serif); color: var(--gold-ink); }
-.tools h3 { font-size: 1.2rem; }
+/* project appendix: academic content, visually apart from the dining experience */
+.appendix { background: var(--olive); color: var(--ivory); padding-block: clamp(3.5rem, 7vw, 6rem); font-size: .95rem; }
+.appendix .kicker { color: var(--gold); }
+.appendix h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.chef { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); padding: 0; }
+.chef p { color: rgb(248 245 239 / .78); margin-top: 1rem; }
+.tools { margin: 0; padding: 0; list-style: none; counter-reset: tool; }
+.tools li { display: grid; grid-template-columns: 2.5rem 1fr; padding-block: 1rem; border-top: 1px solid rgb(180 155 117 / .35); }
+.tools li::before { counter-increment: tool; content: counter(tool, decimal-leading-zero); font: 400 1.05rem var(--serif); color: var(--gold); }
+.tools h3 { font-size: 1.1rem; }
 .tools p { margin: .25rem 0 0; }
-.tools p b { font-weight: 700; color: var(--olive); }
+.tools b { font-weight: 600; color: var(--gold); }
+.behind { margin-top: 3rem; border-block: 1px solid rgb(180 155 117 / .35); }
+.behind summary { padding-block: 1.1rem; cursor: pointer; font: 400 1.15rem var(--serif); }
+.behind .inside { padding-bottom: 1.5rem; }
+.behind dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem 1.25rem; }
+.behind dt { color: var(--gold); }
+.behind dd { margin: 0; direction: ltr; text-align: left; overflow-wrap: anywhere; font: .85rem/1.9 Consolas, ui-monospace, monospace; }
+pre { direction: ltr; text-align: left; max-height: 22rem; margin: 0; padding: 1rem; overflow: auto; background: rgb(0 0 0 / .28); font: .78rem/1.6 Consolas, ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* behind the scenes */
-.behind details { border: 1px solid var(--line); background: var(--paper); }
-.behind summary { cursor: pointer; padding: 1rem 1.25rem; font: 700 1.25rem var(--serif); }
-.behind .inside { padding: 0 1.25rem 1.25rem; }
-.behind dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; }
-.behind dt { color: var(--muted); }
-.behind dd { margin: 0; direction: ltr; text-align: left; overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: .9rem; }
-pre { direction: ltr; text-align: left; margin: 0; padding: 1rem; overflow: auto; max-height: 24rem; background: var(--olive-deep); color: var(--cream); font-size: .82rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { background: var(--charcoal); color: rgb(248 245 239 / .7); padding-block: 3.5rem 2.5rem; text-align: center; font-size: .82rem; }
+footer a { color: inherit; text-underline-offset: .2em; }
+footer .wordmark { display: inline-block; margin-bottom: 1.25rem; color: var(--ivory); }
+footer p { max-width: 40rem; margin-inline: auto; }
+.visits { min-height: 1.5rem; color: var(--gold); }
+.credits { font-size: .72rem; }
 
-footer { background: var(--olive-deep); color: var(--cream); padding-block: 3rem 2rem; font-size: .92rem; }
-footer a { color: var(--gold); }
-footer .wordmark { color: var(--cream); justify-content: flex-end; }
-.disclaimer { max-width: 44rem; }
-.visits { color: var(--gold); min-height: 1.6rem; }
-.credits { font-size: .78rem; opacity: .85; }
-
-@media (max-width: 52rem) {
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero figure { order: -1; min-height: 15rem; }
-  .hero-text { padding: 2.5rem 1.25rem 3rem; }
-  .story .wrap, .chef .wrap, .dish { grid-template-columns: 1fr; gap: 1.5rem; }
-  .dish:nth-of-type(even) figure { order: 0; }
-  .values { grid-template-columns: 1fr; }
+@media (max-width: 60rem) {
+  .burger { display: block; }
+  nav { position: fixed; inset: 4rem 0 0; display: grid; align-content: center; justify-items: center; background: var(--olive); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; overflow-y: auto; }
+  .bar.open nav { opacity: 1; visibility: visible; }
+  nav ul { flex-direction: column; align-items: center; gap: 1.1rem; }
+  nav a { font: 400 1.5rem var(--serif); }
 }
-@media (max-width: 34rem) {
-  html { scroll-padding-top: 6.5rem; }
-  .bar .wrap { justify-content: center; }
-  nav ul { justify-content: center; gap: 0 .7rem; }
-  nav a { font-size: .8rem; white-space: nowrap; }
+@media (max-width: 48rem) {
+  .story .wrap, .chef { grid-template-columns: 1fr; }
+  .story figure { order: -1; }
+  .story figure img { aspect-ratio: 4 / 3; }
+  .dish, .dish:nth-of-type(even) { grid-template-columns: 1fr; gap: 1.5rem; }
+  .dish:nth-of-type(even) figure { order: 0; }
+  .dish figure { margin-inline: calc(-1 * var(--gutter)); }
+  .dish-text { padding: 0; }
+  .hero-content { padding-inline: 1.25rem; }
+  .hero h1 span { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .journey i { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -172,11 +208,8 @@ footer .wordmark { color: var(--cream); justify-content: flex-end; }
 
 <header class="bar">
   <div class="wrap">
-    <a class="wordmark" href="#home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2c351f"/><circle cx="32" cy="32" r="19" fill="none" stroke="#c9ab6d" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#f6f1e7"/></svg>
-      BEHIND THE PLATE
-    </a>
-    <nav aria-label="ניווט ראשי">
+    <a class="wordmark" href="#home" lang="en">BEHIND THE PLATE</a>
+    <nav id="nav" aria-label="ניווט ראשי">
       <ul>
         <li><a href="#home">הבית</a></li>
         <li><a href="#story">הסיפור שלנו</a></li>
@@ -185,105 +218,96 @@ footer .wordmark { color: var(--cream); justify-content: flex-end; }
         <li><a href="#behind" id="behind-link">מאחורי הקלעים</a></li>
       </ul>
     </nav>
+    <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="תפריט ניווט"><span></span></button>
   </div>
 </header>
 
 <main>
   <div class="hero" id="home">
-    <div class="hero-text">
-      <h1 lang="en"><span>BEHIND</span><span>THE PLATE</span></h1>
+    <img src="assets/hero.jpg" alt="חדר האוכל: שולחנות ערוכים במפות לבנות מול קיר עץ באור חם" fetchpriority="high">
+    <div class="hero-content">
+      <p class="kicker">מטבח ים־תיכוני עונתי</p>
+      <h1 lang="en"><span>Behind</span><span>the Plate</span></h1>
       <p class="tagline" lang="en">Every dish has a story.</p>
-      <hr class="rule">
-      <p class="hero-copy">מטבח עונתי, חומרי גלם טריים וסיפורים שמתחילים בצלחת.</p>
-      <a class="button gold" href="#menu">לתפריט שלנו</a>
+      <hr>
+      <p class="hero-copy">חומרי גלם טריים וסיפורים שמתחילים בצלחת.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#menu">לתפריט</a>
+        <a class="text-link" href="#ask-1">לשאול את השף</a>
+      </div>
     </div>
-    <figure>
-      <img src="assets/hero.jpg" alt="לחם, שמן זית, עגבניות ועשבי תיבול על שולחן" width="1920" height="1280" fetchpriority="high">
-    </figure>
   </div>
 
   <section class="story" id="story" aria-labelledby="story-title">
     <div class="wrap">
       <div>
-        <p class="eyebrow">הסיפור שלנו</p>
-        <h2 id="story-title">מה שבצלחת,<br>בלי סודות.</h2>
-      </div>
-      <div>
+        <p class="kicker">הסיפור שלנו</p>
+        <h2 id="story-title">מה שבצלחת, בלי סודות.</h2>
         <p>אנחנו מבשלים ים־תיכוני ופשוט: מעט מרכיבים, טריים, שמקבלים זמן ותשומת לב.</p>
         <p>ומי שיושב אל השולחן צריך לדעת מה הוא אוכל. לכן אפשר לשאול את המטבח על כל מנה, ולקבל תשובה מהמקום שבו המתכון נמצא.</p>
         <ul class="values">
-          <li>חומר גלם<span>עונתי וטרי, ונקרא בשמו.</span></li>
-          <li>הכנה<span>בלי קיצורי דרך, וכל דבר בזמנו.</span></li>
-          <li>שקיפות<span>שואלים, והמטבח עונה.</span></li>
+          <li><b>חומר גלם</b>עונתי וטרי, ונקרא בשמו.</li>
+          <li><b>הכנה</b>בלי קיצורי דרך, וכל דבר בזמנו.</li>
+          <li><b>שקיפות</b>שואלים, והמטבח עונה.</li>
         </ul>
       </div>
+      <figure><img src="assets/table.jpg" alt="שולחן ערוך לשניים ליד חלון, עם כוסות יין ומנורה" loading="lazy" width="900" height="1125"></figure>
     </div>
   </section>
 
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
-        <p class="eyebrow">התפריט</p>
+        <p class="kicker">התפריט</p>
         <h2 id="menu-title">שלוש מנות, שלושה סיפורים</h2>
+        <p>על כל מנה אפשר לשאול את המטבח.</p>
       </div>
 
       <article class="dish" data-dish="1">
-        <figure>
-          <img src="assets/burrata.jpg" alt="כדור בוראטה על עלי רוקט ועגבניות" width="960" height="720" loading="lazy">
-          <figcaption>צילום להמחשה</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">מנה ראשונה</p>
+        <figure><img src="assets/burrata.jpg" alt="בוראטה עם שמן עשבים, עגבניות צבעוניות ושמיר" loading="lazy" width="1100" height="880"></figure>
+        <div class="dish-text">
+          <p class="kicker">מנה ראשונה</p>
           <div class="price-row"><h3>בוראטה בגינת השף</h3><span class="price">48 ₪</span></div>
-          <p>בוראטה קרמית עם עשבי תיבול טריים, ירקות העונה, שמן זית ופיסטוקים.</p>
+          <p class="description">בוראטה קרמית עם עשבי תיבול טריים, ירקות העונה, שמן זית ופיסטוקים.</p>
         </div>
       </article>
 
       <article class="dish" data-dish="2">
-        <figure>
-          <img src="assets/risotto.jpg" alt="ריזוטו עם פטריות צרובות וגבינה מגוררת" width="960" height="720" loading="lazy">
-          <figcaption>צילום להמחשה</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">מנה עיקרית</p>
+        <figure><img src="assets/risotto.jpg" alt="ריזוטו פטריות בצלחת מפוספסת" loading="lazy" width="1100" height="880"></figure>
+        <div class="dish-text">
+          <p class="kicker">מנה עיקרית</p>
           <div class="price-row"><h3>ריזוטו פטריות יער</h3><span class="price">86 ₪</span></div>
-          <p>אורז ארבוריו, פטריות עונתיות, ציר ירקות, חמאה, גבינה בסגנון פרמזן ותימין טרי.</p>
+          <p class="description">אורז ארבוריו, פטריות עונתיות, ציר ירקות, חמאה, גבינה בסגנון פרמזן ותימין טרי.</p>
         </div>
       </article>
 
       <article class="dish" data-dish="3">
-        <figure>
-          <img src="assets/chocolate.jpg" alt="קינוח שוקולד עם מוס, גלידה וקישוט פריך" width="960" height="829" loading="lazy">
-          <figcaption>צילום להמחשה</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow">קינוח</p>
+        <figure><img src="assets/dessert.jpg" alt="טארט שוקולד עם כדור מוס וקישוט פריך על צלחת לבנה" loading="lazy" width="1100" height="880"></figure>
+        <div class="dish-text">
+          <p class="kicker">קינוח</p>
           <div class="price-row"><h3>שוקולד בחצות</h3><span class="price">42 ₪</span></div>
-          <p>מוס שוקולד מריר, קרם וניל ופריך אגוזי לוז.</p>
+          <p class="description">מוס שוקולד מריר, קרם וניל ופריך אגוזי לוז.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="chef" aria-labelledby="chef-title">
+  <div class="appendix" id="behind">
     <div class="wrap">
-      <div>
-        <svg class="chef-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36c-7 0-11-5-11-10s5-10 11-9c2-6 7-9 12-9s10 3 12 9c6-1 11 4 11 9s-4 10-11 10v17H20z"/><path d="M20 45h24M27 36v-5M37 36v-5"/></svg>
-        <h2 id="chef-title">הסוכן שלי – הכירו את השף הדיגיטלי</h2>
-        <p>הסוכן של אביטל: שף דיגיטלי שמתמחה בשקיפות בצלחת. התפקיד שלו הוא לענות לסועדים מה יש במנה, לפי המתכון שבמטבח.</p>
-      </div>
-      <ol class="tools" aria-label="שלושה כלים שהסוכן יצטרך">
-        <li><div><h3>ספר המתכונים והמרכיבים</h3><p><b>קיים היום:</b> מאגר מובנה של שלוש המנות בשרת. <b>בעתיד:</b> עדכון אוטומטי כשהמטבח משנה מתכון.</p></div></li>
-        <li><div><h3>בדיקת העדפות תזונה ואלרגנים</h3><p><b>קיים היום:</b> אגוזים, צמחונות, גלוטן וחלב לפי המתכון. <b>בעתיד:</b> התאמת מנות לפרופיל של סועד, כולל זיהום צולב.</p></div></li>
-        <li><div><h3>ערוץ בין הסועד למטבח</h3><p><b>קיים היום:</b> שאלה מתוך רשימה ופתק תשובה. <b>בעתיד:</b> שאלה חופשית ובקשה לשינוי במנה, באישור טבח.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="behind" id="behind" aria-label="מאחורי הקלעים">
-    <div class="wrap">
-      <details id="behind-details">
-        <summary>מאחורי הקלעים: מה באמת עבר בין האולם למטבח</summary>
+      <p class="kicker">על הפרויקט · מאחורי הקלעים</p>
+      <section class="chef" aria-labelledby="chef-title">
+        <div>
+          <h2 id="chef-title">הסוכן שלי – הכירו את השף הדיגיטלי</h2>
+          <p>הסוכן של אביטל: שף דיגיטלי שמתמחה בשקיפות בצלחת. התפקיד שלו הוא לענות לסועדים מה יש במנה, לפי המתכון שבמטבח.</p>
+        </div>
+        <ol class="tools" aria-label="שלושה כלים שהסוכן יצטרך">
+          <li><div><h3>ספר המתכונים והמרכיבים</h3><p><b>קיים היום:</b> מאגר מובנה של שלוש המנות בשרת. <b>בעתיד:</b> עדכון אוטומטי כשהמטבח משנה מתכון.</p></div></li>
+          <li><div><h3>בדיקת העדפות תזונה ואלרגנים</h3><p><b>קיים היום:</b> אגוזים, צמחונות, גלוטן וחלב לפי המתכון. <b>בעתיד:</b> התאמת מנות לפרופיל של סועד, כולל זיהום צולב.</p></div></li>
+          <li><div><h3>ערוץ בין הסועד למטבח</h3><p><b>קיים היום:</b> שאלה מתוך רשימה ופתק תשובה. <b>בעתיד:</b> שאלה חופשית ובקשה לשינוי במנה, באישור טבח.</p></div></li>
+        </ol>
+      </section>
+      <details class="behind" id="behind-details">
+        <summary>מה באמת עבר בין האולם למטבח</summary>
         <div class="inside">
           <p id="behind-empty">עדיין לא נשלחה שאלה. לחצו על כפתור באחת המנות.</p>
           <div id="behind-data" hidden>
@@ -299,61 +323,64 @@ footer .wordmark { color: var(--cream); justify-content: flex-end; }
         </div>
       </details>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="wordmark" href="#home">BEHIND THE PLATE</a>
-    <p class="disclaimer">פרויקט לימודי. המסעדה בדיונית, והמתכונים ונתוני המרכיבים הם נתוני הדגמה. זו אינה מסעדה אמיתית ואינה שירות לבטיחות אלרגנים. השף הדיגיטלי משתמש בנתונים מובנים בשרת, ולא במודל בינה מלאכותית.</p>
+    <a class="wordmark" href="#home" lang="en">BEHIND THE PLATE</a>
+    <p>פרויקט לימודי. המסעדה בדיונית, והמתכונים ונתוני המרכיבים הם נתוני הדגמה. זו אינה מסעדה אמיתית ואינה שירות לבטיחות אלרגנים. השף הדיגיטלי משתמש בנתונים מובנים בשרת, ולא במודל בינה מלאכותית.</p>
     <p class="visits" id="visits"></p>
-    <p class="credits">צילומים (Wikimedia Commons, בחיתוך):
-      <a href="https://commons.wikimedia.org/wiki/File:Pan_con_tomate_y_aceite,_desayuno_catal%C3%A1n.jpg">Jorgegdphoto.com</a> (CC BY-SA 4.0),
-      <a href="https://commons.wikimedia.org/wiki/File:Burrata_salad_from_PACI_Pasta_Bar_Sha_Tin.jpg">Peachyeung316</a> (CC BY-SA 4.0),
-      <a href="https://commons.wikimedia.org/wiki/File:Risotto_Champignons.jpg">PixelBrûlé</a> (CC BY-SA 4.0),
-      <a href="https://commons.wikimedia.org/wiki/File:Chocolate_dessert,_Hetschbach.jpg">Gerda Arendt</a> (CC BY-SA 4.0).
+    <p class="credits">צילומים להמחשה, מ־Unsplash:
+      <a href="https://unsplash.com/photos/elegant-dining-tables-set-in-a-cozy-restaurant-interior-jSH-7IjJVsQ">Tanja Tepavac</a>,
+      <a href="https://unsplash.com/photos/a-dining-room-table-with-place-settings-and-wine-glasses-zUQeFiobRYs">Nikita Tikhomirov</a>,
+      <a href="https://unsplash.com/photos/sliced-fruit-on-white-ceramic-plate-UE7YA2igrxQ">Sebastian Coman</a>,
+      <a href="https://unsplash.com/photos/cooked-rice-with-green-vegetable-on-white-round-plate-D9fAmtjC284">Max Griss</a>,
+      <a href="https://unsplash.com/photos/chocolate-tart-with-mousse-dessert-fUnJA6Qcszk">Andreas Conrad</a>.
       גופן: Frank Ruhl Libre (SIL OFL).</p>
   </div>
 </footer>
 
 <template id="interact">
-  <button type="button" class="outline nut-button">יש בזה אגוזים?</button>
+  <button type="button" class="line-button nut-button">יש בזה אגוזים?</button>
   <p class="nut-answer" role="status"></p>
-  <div class="ask">
-    <h4>שאלו את השף</h4>
-    <label>מה תרצו לדעת?
-      <select>
-        <option value="nuts">יש בזה אגוזים?</option>
-        <option value="vegetarian">האם המנה צמחונית?</option>
-        <option value="gluten">האם המנה מכילה גלוטן?</option>
-        <option value="dairy">האם המנה מכילה מוצרי חלב?</option>
-        <option value="ingredients">מהם מרכיבי המנה?</option>
-        <option value="preparation_time">כמה זמן לוקח להכין אותה?</option>
-        <option value="recommendation">מה השף ממליץ לשלב עם המנה?</option>
-        <option value="story">מה הסיפור מאחורי המנה?</option>
-      </select>
-    </label>
-    <button type="button" class="send">שלחו שאלה למטבח</button>
-    <ol class="journey" data-state="idle" aria-hidden="true">
-      <li><i><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v11M18 9v11M9 9V6h6v3"/></svg></i>הסועד</li>
-      <li><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i>המלצר</li>
-      <li><i><svg viewBox="0 0 24 24"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></i>המטבח</li>
-      <li><i><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 1-8 4 4 0 0 1 8 0 4 4 0 1 1 1 8v6H7zM7 17h10"/></svg></i>תשובת השף</li>
-    </ol>
-    <p class="journey-status" role="status"></p>
-    <button type="button" class="outline retry" hidden>לנסות שוב</button>
-    <div class="ticket" hidden>
-      <p class="brand" lang="en">BEHIND THE PLATE</p>
-      <p class="kind" lang="en">KITCHEN TICKET</p>
-      <dl>
-        <dt>המנה</dt><dd class="t-dish"></dd>
-        <dt>השאלה</dt><dd class="t-question"></dd>
-        <dt>התשובה</dt><dd class="t-answer"></dd>
-      </dl>
-      <p class="note"></p>
-      <p class="sign">בתיאבון, השף.</p>
+  <details class="ask">
+    <summary><h4>שאלו את השף</h4></summary>
+    <div class="ask-body">
+      <label>מה תרצו לדעת?
+        <select>
+          <option value="nuts">יש בזה אגוזים?</option>
+          <option value="vegetarian">האם המנה צמחונית?</option>
+          <option value="gluten">האם המנה מכילה גלוטן?</option>
+          <option value="dairy">האם המנה מכילה מוצרי חלב?</option>
+          <option value="ingredients">מהם מרכיבי המנה?</option>
+          <option value="preparation_time">כמה זמן לוקח להכין אותה?</option>
+          <option value="recommendation">מה השף ממליץ לשלב עם המנה?</option>
+          <option value="story">מה הסיפור מאחורי המנה?</option>
+        </select>
+      </label>
+      <button type="button" class="send">שלחו שאלה למטבח</button>
+      <ol class="journey" data-state="idle" aria-hidden="true">
+        <li><i><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v11M18 9v11M9 9V6h6v3"/></svg></i>הסועד</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i>המלצר</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></i>המטבח</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 1-8 4 4 0 0 1 8 0 4 4 0 1 1 1 8v6H7zM7 17h10"/></svg></i>תשובת השף</li>
+      </ol>
+      <p class="journey-status" role="status"></p>
+      <button type="button" class="line-button retry" hidden>לנסות שוב</button>
+      <div class="ticket" hidden>
+        <p class="brand" lang="en">BEHIND THE PLATE</p>
+        <p class="kind" lang="en">KITCHEN TICKET</p>
+        <dl>
+          <dt>המנה</dt><dd class="t-dish"></dd>
+          <dt>השאלה</dt><dd class="t-question"></dd>
+          <dt>התשובה</dt><dd class="t-answer"></dd>
+        </dl>
+        <p class="note"></p>
+        <p class="sign">בתיאבון, השף.</p>
+      </div>
     </div>
-  </div>
+  </details>
 </template>
 
 <script>
@@ -402,7 +429,7 @@ async function askKitchen(url) {
 
 function wireDish(article) {
   const dish = article.dataset.dish;
-  article.lastElementChild.append($("#interact").content.cloneNode(true));
+  $(".dish-text", article).append($("#interact").content.cloneNode(true));
 
   const nutButton = $(".nut-button", article);
   const nutAnswer = $(".nut-answer", article);
@@ -469,6 +496,30 @@ function wireDish(article) {
 
 document.querySelectorAll(".dish").forEach(wireDish);
 $("#behind-link").addEventListener("click", () => { $("#behind-details").open = true; });
+
+// Links to "ask the chef" open that dish's panel.
+document.querySelectorAll('a[href^="#ask-"]').forEach((link) => {
+  link.addEventListener("click", () => { $(link.getAttribute("href")).open = true; });
+});
+
+// Navigation: solid once the page is scrolled, full-screen menu on small screens.
+const bar = $(".bar");
+const burger = $(".burger");
+const onScroll = () => bar.classList.toggle("solid", window.scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+function setMenu(open) {
+  bar.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+}
+burger.addEventListener("click", () => setMenu(!bar.classList.contains("open")));
+document.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && bar.classList.contains("open")) { setMenu(false); burger.focus(); }
+});
+matchMedia("(min-width: 60.01rem)").addEventListener("change", (event) => { if (event.matches) setMenu(false); });
 
 // Visit counter (Workers KV). Counts one load per browser tab; hidden if unavailable.
 (async () => {
