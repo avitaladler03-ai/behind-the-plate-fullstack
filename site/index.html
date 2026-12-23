@@ -27,7 +27,9 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; line-he
 h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
 p { margin: 0 0 1rem; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 3px; }
+.bar :focus-visible, .hero :focus-visible, .appendix :focus-visible, footer :focus-visible { outline-color: var(--gold); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: min(74rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
 .kicker { margin: 0 0 1rem; font-size: .78rem; font-weight: 600; letter-spacing: .2em; color: var(--gold-ink); }
 .skip { position: absolute; top: -5rem; inset-inline-start: 1rem; z-index: 40; background: var(--ivory); color: var(--charcoal); padding: .5rem 1rem; }
@@ -264,7 +266,7 @@ footer p { max-width: 40rem; margin-inline: auto; }
       </div>
 
       <article class="dish" data-dish="1">
-        <figure><img src="assets/burrata.jpg" alt="בוראטה עם שמן עשבים, עגבניות צבעוניות ושמיר" loading="lazy" width="1100" height="880"></figure>
+        <figure><img src="assets/burrata.jpg" alt="בוראטה עם שמן עשבים, עגבניות צבעוניות ועשבי תיבול" loading="lazy" width="1100" height="880"></figure>
         <div class="dish-text">
           <p class="kicker">מנה ראשונה</p>
           <div class="price-row"><h3>בוראטה בגינת השף</h3><span class="price">48 ₪</span></div>
@@ -447,6 +449,7 @@ function wireDish(article) {
 
   // The mandatory interaction: the original ?dish=N interface.
   nutButton.addEventListener("click", async () => {
+    const hadFocus = document.activeElement === nutButton;
     nutButton.disabled = true;
     nutAnswer.dataset.state = "loading";
     nutAnswer.textContent = "המלצר בדרך למטבח…";
@@ -460,6 +463,8 @@ function wireDish(article) {
       nutAnswer.textContent = `${error.message} אפשר ללחוץ שוב.`;
     } finally {
       nutButton.disabled = false;
+      // Disabling a focused button drops keyboard focus; give it back.
+      if (hadFocus && document.activeElement === document.body) nutButton.focus({ preventScroll: true });
     }
   });
 
@@ -467,6 +472,7 @@ function wireDish(article) {
   async function sendQuestion() {
     if (send.disabled) return;
     const question = select.value;
+    const focused = [send, retry, select].find((el) => el === document.activeElement);
     send.disabled = select.disabled = true;
     retry.hidden = true;
     ticket.hidden = true;
@@ -482,12 +488,17 @@ function wireDish(article) {
       ticket.hidden = false;
       journey.dataset.state = "answered";
       status.textContent = "השף ענה. הפתק מחכה לכם.";
+      const spoken = document.createElement("span");
+      spoken.className = "sr-only";
+      spoken.textContent = ` ${data.answer}`;
+      status.append(spoken);
     } catch (error) {
       journey.dataset.state = "failed";
       status.textContent = error.message;
       retry.hidden = false;
     } finally {
       send.disabled = select.disabled = false;
+      if (focused && document.activeElement === document.body) (focused === retry ? send : focused).focus({ preventScroll: true });
     }
   }
   send.addEventListener("click", sendQuestion);
@@ -513,6 +524,7 @@ function setMenu(open) {
   bar.classList.toggle("open", open);
   burger.setAttribute("aria-expanded", String(open));
   document.body.style.overflow = open ? "hidden" : "";
+  $("main").inert = $("footer").inert = open;
 }
 burger.addEventListener("click", () => setMenu(!bar.classList.contains("open")));
 document.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));

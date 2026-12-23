@@ -152,8 +152,11 @@ async function count(request, env) {
   if (!env?.VISITS) return fail(503, "counter_unavailable", "מונה הביקורים אינו מוגדר.");
   let visits = Number(await env.VISITS.get(COUNT_KEY)) || 0;
   if (request.method === "POST") {
-    visits += 1;
-    await env.VISITS.put(COUNT_KEY, String(visits));
+    // KV accepts about one write per second per key; a refused write keeps the stored number.
+    try {
+      await env.VISITS.put(COUNT_KEY, String(visits + 1));
+      visits += 1;
+    } catch {}
   }
   return json({ visits, counted: "טעינות של אתר המסעדה, לא מבקרים ייחודיים" });
 }

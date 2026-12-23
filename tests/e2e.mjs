@@ -148,6 +148,9 @@ try {
 
   await evaluate("document.getElementById('ask-1').open = true; document.querySelector('#ask-1 .send').focus()");
   check("send button is keyboard focusable", await evaluate("document.activeElement.classList.contains('send')"));
+  await evaluate("document.activeElement.click()");
+  await waitFor("!document.querySelector('#ask-1 .send').disabled");
+  check("keyboard focus stays on the button after an answer", await evaluate("document.activeElement.classList.contains('send')"));
   check("no console errors in normal use", consoleErrors.length === 0, consoleErrors.join(" ; "));
 
   await viewport(390, 844, true);
@@ -156,6 +159,7 @@ try {
   check("mobile: links hidden behind a hamburger button", await evaluate(`getComputedStyle(document.getElementById('nav')).visibility==='hidden' && getComputedStyle(${burger}).display!=='none'`));
   await evaluate(`${burger}.click()`);
   await sleep(500);
+  check("mobile: content behind the open menu is inert", await evaluate("document.querySelector('main').inert"));
   check("mobile: hamburger opens the menu", await evaluate(`getComputedStyle(document.getElementById('nav')).visibility==='visible' && ${burger}.getAttribute('aria-expanded')==='true'`));
   await shot("mobile-nav");
   await evaluate("document.querySelector('nav a[href=\"#ask-1\"]').click()");

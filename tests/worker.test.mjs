@@ -112,4 +112,10 @@ test("counter: GET reads, POST adds one", async () => {
   assert.equal(await read("GET"), 2);
 });
 
+test("counter keeps the stored number when KV refuses a write", async () => {
+  const env = { VISITS: { get: async () => "7", put: async () => { throw new Error("429"); } } };
+  const res = await call("/count", { method: "POST" }, env);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).visits, 7);
+});
 test("counter without KV answers 503", async () => assert.equal((await call("/count")).status, 503));
