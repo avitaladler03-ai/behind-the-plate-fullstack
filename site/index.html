@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEHIND THE PLATE · הסוכן שלי במטבח</title>
+<meta name="description" content="מסעדה ים־תיכונית בדיונית: שואלים את המטבח ומגלים מה יש מאחורי הצלחת.">
+<meta name="theme-color" content="#2c351f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232c351f'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23c9ab6d' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f6f1e7'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Frank"; src: url("assets/frank-hebrew.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Frank"; src: url("assets/frank-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+
+:root {
+  --cream: #f6f1e7; --paper: #fffdf7; --beige: #e9e0cc; --line: #d6c9ac;
+  --olive: #46542f; --olive-deep: #2c351f; --ink: #262a1e; --muted: #5c5f4f;
+  --gold: #c9ab6d; --gold-ink: #7a5d24; --bad: #8f2d1c;
+  --serif: "Frank", "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --sans: "Assistant", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 1.0625rem/1.75 var(--sans); }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.2; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); }
+h3 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+a { color: var(--olive); }
+:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.eyebrow { margin: 0 0 .5rem; color: var(--gold-ink); font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; top: -5rem; inset-inline-start: 1rem; z-index: 20; background: var(--paper); padding: .5rem 1rem; }
+.skip:focus { top: .5rem; }
+
+/* navigation */
+.bar { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .6rem; }
+.wordmark { display: flex; align-items: center; gap: .6rem; direction: ltr; text-decoration: none; color: var(--olive-deep); font: 700 1.05rem var(--serif); letter-spacing: .18em; }
+.wordmark svg { width: 2rem; height: 2rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: inline-block; padding-block: .35rem; text-decoration: none; color: var(--ink); font-size: .98rem; border-bottom: 2px solid transparent; }
+nav a:hover { border-color: var(--gold); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; min-height: min(84vh, 46rem); background: var(--olive-deep); color: var(--cream); }
+.hero-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 6vw, 5.5rem); }
+.hero h1 { direction: ltr; align-self: flex-end; text-align: right; font-size: clamp(2.6rem, 6.2vw, 5.2rem); letter-spacing: .05em; line-height: 1.02; }
+.hero h1 span { display: block; }
+.tagline { direction: ltr; align-self: flex-end; margin: 1.1rem 0 0; color: var(--gold); font: italic 400 1.5rem var(--serif); }
+.hero-copy { margin: 2rem 0 1.5rem; max-width: 26rem; font-size: 1.2rem; }
+.rule { width: 5rem; border: 0; border-top: 1px solid var(--gold); margin: 1.5rem 0 0; align-self: flex-end; }
+.hero figure { margin: 0; position: relative; min-height: 18rem; background: var(--beige); }
+.hero figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+button, .button { font: 700 1rem var(--sans); min-height: 3rem; padding: .55rem 1.5rem; border: 1px solid var(--olive); border-radius: 2px; background: var(--olive); color: var(--paper); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover:not(:disabled) { background: var(--olive-deep); }
+button:disabled { opacity: .6; cursor: progress; }
+button.outline { background: transparent; color: var(--olive-deep); }
+button.outline:hover:not(:disabled) { background: var(--beige); }
+.button.gold { background: var(--gold); border-color: var(--gold); color: var(--olive-deep); }
+
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+
+/* story */
+.story .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+.story p { margin: 0 0 1rem; max-width: 36rem; }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.values li { border-top: 1px solid var(--olive); padding-top: .75rem; font: 700 1.2rem/1.35 var(--serif); }
+.values span { display: block; margin-top: .35rem; font: 400 .95rem/1.6 var(--sans); color: var(--muted); }
+
+/* menu */
+.menu { background: var(--paper); border-block: 1px solid var(--line); }
+.menu-head { text-align: center; margin-bottom: 3.5rem; }
+.dish { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; padding-block: 3rem; border-top: 1px solid var(--line); }
+.dish:nth-of-type(even) figure { order: 2; }
+.dish figure { margin: 0; }
+.dish figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); padding: .5rem; background: var(--cream); }
+figcaption { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--gold); padding-bottom: .5rem; margin-bottom: 1rem; }
+.price { font: 700 1.5rem var(--serif); color: var(--gold-ink); white-space: nowrap; }
+.nut-answer { margin: .9rem 0 0; font: 700 1.2rem/1.5 var(--serif); }
+.nut-answer:empty { margin: 0; }
+.nut-answer[data-state="success"] { border-inline-start: 4px solid var(--olive); padding-inline-start: .8rem; }
+.nut-answer[data-state="error"] { border-inline-start: 4px solid var(--bad); padding-inline-start: .8rem; color: var(--bad); font: 400 1rem/1.6 var(--sans); }
+.nut-answer[data-state="loading"] { color: var(--muted); font: 400 1rem/1.6 var(--sans); }
+
+.ask { margin-top: 2rem; border: 1px solid var(--line); background: var(--cream); padding: 1.25rem; }
+.ask h4 { font-size: 1.35rem; margin-bottom: .75rem; }
+.ask label { display: block; font-size: .9rem; color: var(--muted); }
+.ask select { width: 100%; min-height: 3rem; margin-bottom: .75rem; padding: .4rem .6rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid #8d8a72; border-radius: 2px; }
+.ask button { width: 100%; }
+
+/* journey: diner, waiter, kitchen, chef */
+.journey { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.25rem 0 .25rem; padding: 0; list-style: none; }
+.journey li { position: relative; text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.3; }
+.journey li::before { content: ""; position: absolute; top: 1.25rem; right: -50%; width: 100%; border-top: 2px dashed var(--line); }
+.journey li:first-child::before { display: none; }
+.journey i { position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: 0 auto .3rem; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
+.journey svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.journey[data-state="sending"] li::before { border-color: var(--olive); }
+.journey[data-state="sending"] li:nth-child(-n+3) i { border-color: var(--olive); color: var(--olive); }
+.journey[data-state="sending"] li:nth-child(3) i { animation: wait 1s ease-in-out infinite alternate; }
+.journey[data-state="answered"] li::before { border-top-style: solid; border-color: var(--olive); }
+.journey[data-state="answered"] i { background: var(--olive); border-color: var(--olive); color: var(--paper); }
+.journey[data-state="failed"] li:nth-child(-n+2) i { border-color: var(--olive); color: var(--olive); }
+.journey[data-state="failed"] li:nth-child(3) i { border-color: var(--bad); color: var(--bad); }
+@keyframes wait { to { background: var(--beige); } }
+.journey-status { text-align: center; font-size: .9rem; color: var(--muted); margin: .25rem 0 0; min-height: 1.6rem; }
+.retry { margin-top: .5rem; width: 100%; }
+
+/* kitchen ticket */
+.ticket { margin: 1.25rem auto 0; max-width: 24rem; padding: 1.5rem 1.4rem; background: var(--paper); border: 1px solid var(--line); border-block: 3px dotted var(--gold); box-shadow: 0 10px 24px -16px rgb(44 53 31 / .55); text-align: center; }
+.ticket[hidden] { display: none; }
+.ticket .brand { direction: ltr; margin: 0; font: 700 .95rem var(--serif); letter-spacing: .2em; }
+.ticket .kind { direction: ltr; margin: 0 0 .75rem; font-size: .7rem; letter-spacing: .3em; color: var(--gold-ink); }
+.ticket dl { margin: 0; text-align: start; border-top: 1px dashed var(--line); }
+.ticket dt { font-size: .75rem; color: var(--muted); margin-top: .6rem; }
+.ticket dd { margin: 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
+.ticket .note { margin: .8rem 0 0; font-size: .72rem; line-height: 1.5; color: var(--muted); text-align: start; }
+.ticket .sign { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px dashed var(--line); font: italic 1.2rem var(--serif); }
+
+/* digital chef */
+.chef { background: var(--beige); }
+.chef .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+.chef-mark { width: 6rem; height: 6rem; color: var(--olive-deep); margin-bottom: 1rem; }
+.tools { list-style: none; margin: 1.5rem 0 0; padding: 0; counter-reset: tool; }
+.tools li { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding-block: 1rem; border-top: 1px solid #b9ab88; }
+.tools li::before { counter-increment: tool; content: counter(tool, decimal-leading-zero); font: 700 1.4rem var(--serif); color: var(--gold-ink); }
+.tools h3 { font-size: 1.2rem; }
+.tools p { margin: .25rem 0 0; }
+.tools p b { font-weight: 700; color: var(--olive); }
+
+/* behind the scenes */
+.behind details { border: 1px solid var(--line); background: var(--paper); }
+.behind summary { cursor: pointer; padding: 1rem 1.25rem; font: 700 1.25rem var(--serif); }
+.behind .inside { padding: 0 1.25rem 1.25rem; }
+.behind dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; }
+.behind dt { color: var(--muted); }
+.behind dd { margin: 0; direction: ltr; text-align: left; overflow-wrap: anywhere; font-family: Consolas, monospace; font-size: .9rem; }
+pre { direction: ltr; text-align: left; margin: 0; padding: 1rem; overflow: auto; max-height: 24rem; background: var(--olive-deep); color: var(--cream); font-size: .82rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+footer { background: var(--olive-deep); color: var(--cream); padding-block: 3rem 2rem; font-size: .92rem; }
+footer a { color: var(--gold); }
+footer .wordmark { color: var(--cream); justify-content: flex-end; }
+.disclaimer { max-width: 44rem; }
+.visits { color: var(--gold); min-height: 1.6rem; }
+.credits { font-size: .78rem; opacity: .85; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero figure { order: -1; min-height: 15rem; }
+  .hero-text { padding: 2.5rem 1.25rem 3rem; }
+  .story .wrap, .chef .wrap, .dish { grid-template-columns: 1fr; gap: 1.5rem; }
+  .dish:nth-of-type(even) figure { order: 0; }
+  .values { grid-template-columns: 1fr; }
+}
+@media (max-width: 34rem) {
+  html { scroll-padding-top: 6.5rem; }
+  .bar .wrap { justify-content: center; }
+  nav ul { justify-content: center; gap: 0 .85rem; }
+  nav a { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .journey i { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">דילוג לתפריט</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="#home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2c351f"/><circle cx="32" cy="32" r="19" fill="none" stroke="#c9ab6d" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="#f6f1e7"/></svg>
+      BEHIND THE PLATE
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="#home">הבית</a></li>
+        <li><a href="#story">הסיפור שלנו</a></li>
+        <li><a href="#menu">התפריט</a></li>
+        <li><a href="#ask-1">שאלו את השף</a></li>
+        <li><a href="#behind" id="behind-link">מאחורי הקלעים</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="hero-text">
+      <h1 lang="en"><span>BEHIND</span><span>THE PLATE</span></h1>
+      <p class="tagline" lang="en">Every dish has a story.</p>
+      <hr class="rule">
+      <p class="hero-copy">מטבח עונתי, חומרי גלם טריים וסיפורים שמתחילים בצלחת.</p>
+      <a class="button gold" href="#menu">לתפריט שלנו</a>
+    </div>
+    <figure>
+      <img src="assets/hero.jpg" alt="לחם, שמן זית, עגבניות ועשבי תיבול על שולחן" width="1920" height="1280" fetchpriority="high">
+    </figure>
+  </div>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">הסיפור שלנו</p>
+        <h2 id="story-title">מה שבצלחת,<br>בלי סודות.</h2>
+      </div>
+      <div>
+        <p>אנחנו מבשלים ים־תיכוני ופשוט: מעט מרכיבים, טריים, שמקבלים זמן ותשומת לב.</p>
+        <p>ומי שיושב אל השולחן צריך לדעת מה הוא אוכל. לכן אפשר לשאול את המטבח על כל מנה, ולקבל תשובה מהמקום שבו המתכון נמצא.</p>
+        <ul class="values">
+          <li>חומר גלם<span>עונתי וטרי, ונקרא בשמו.</span></li>
+          <li>הכנה<span>בלי קיצורי דרך, וכל דבר בזמנו.</span></li>
+          <li>שקיפות<span>שואלים, והמטבח עונה.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <p class="eyebrow">התפריט</p>
+        <h2 id="menu-title">שלוש מנות, שלושה סיפורים</h2>
+      </div>
+
+      <article class="dish" data-dish="1">
+        <figure>
+          <img src="assets/burrata.jpg" alt="כדור בוראטה על עלי רוקט ועגבניות" width="960" height="720" loading="lazy">
+          <figcaption>צילום להמחשה</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">מנה ראשונה</p>
+          <div class="price-row"><h3>בוראטה בגינת השף</h3><span class="price">48 ₪</span></div>
+          <p>בוראטה קרמית עם עשבי תיבול טריים, ירקות העונה, שמן זית ופיסטוקים.</p>
+        </div>
+      </article>
+
+      <article class="dish" data-dish="2">
+        <figure>
+          <img src="assets/risotto.jpg" alt="ריזוטו עם פטריות צרובות וגבינה מגוררת" width="960" height="720" loading="lazy">
+          <figcaption>צילום להמחשה</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">מנה עיקרית</p>
+          <div class="price-row"><h3>ריזוטו פטריות יער</h3><span class="price">86 ₪</span></div>
+          <p>אורז ארבוריו, פטריות עונתיות, ציר ירקות, חמאה, גבינה בסגנון פרמזן ותימין טרי.</p>
+        </div>
+      </article>
+
+      <article class="dish" data-dish="3">
+        <figure>
+          <img src="assets/chocolate.jpg" alt="קינוח שוקולד עם מוס, גלידה וקישוט פריך" width="960" height="829" loading="lazy">
+          <figcaption>צילום להמחשה</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">קינוח</p>
+          <div class="price-row"><h3>שוקולד בחצות</h3><span class="price">42 ₪</span></div>
+          <p>מוס שוקולד מריר, קרם וניל ופריך אגוזי לוז.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="chef" aria-labelledby="chef-title">
+    <div class="wrap">
+      <div>
+        <svg class="chef-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 36c-7 0-11-5-11-10s5-10 11-9c2-6 7-9 12-9s10 3 12 9c6-1 11 4 11 9s-4 10-11 10v17H20z"/><path d="M20 45h24M27 36v-5M37 36v-5"/></svg>
+        <h2 id="chef-title">הסוכן שלי – הכירו את השף הדיגיטלי</h2>
+        <p>הסוכן של אביטל: שף דיגיטלי שמתמחה בשקיפות בצלחת. התפקיד שלו הוא לענות לסועדים מה יש במנה, לפי המתכון שבמטבח.</p>
+      </div>
+      <ol class="tools" aria-label="שלושה כלים שהסוכן יצטרך">
+        <li><div><h3>ספר המתכונים והמרכיבים</h3><p><b>קיים היום:</b> מאגר מובנה של שלוש המנות בשרת. <b>בעתיד:</b> עדכון אוטומטי כשהמטבח משנה מתכון.</p></div></li>
+        <li><div><h3>בדיקת העדפות תזונה ואלרגנים</h3><p><b>קיים היום:</b> אגוזים, צמחונות, גלוטן וחלב לפי המתכון. <b>בעתיד:</b> התאמת מנות לפרופיל של סועד, כולל זיהום צולב.</p></div></li>
+        <li><div><h3>ערוץ בין הסועד למטבח</h3><p><b>קיים היום:</b> שאלה מתוך רשימה ופתק תשובה. <b>בעתיד:</b> שאלה חופשית ובקשה לשינוי במנה, באישור טבח.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="behind" id="behind" aria-label="מאחורי הקלעים">
+    <div class="wrap">
+      <details id="behind-details">
+        <summary>מאחורי הקלעים: מה באמת עבר בין האולם למטבח</summary>
+        <div class="inside">
+          <p id="behind-empty">עדיין לא נשלחה שאלה. לחצו על כפתור באחת המנות.</p>
+          <div id="behind-data" hidden>
+            <dl>
+              <dt>כתובת</dt><dd id="b-url"></dd>
+              <dt>שיטה</dt><dd id="b-method"></dd>
+              <dt>סטטוס HTTP</dt><dd id="b-status"></dd>
+              <dt>משך, אלפיות שנייה</dt><dd id="b-ms"></dd>
+              <dt>זמן השליחה</dt><dd id="b-time"></dd>
+            </dl>
+            <pre id="b-json" tabindex="0" aria-label="תשובת ה-JSON"></pre>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="#home">BEHIND THE PLATE</a>
+    <p class="disclaimer">פרויקט לימודי. המסעדה בדיונית, והמתכונים ונתוני המרכיבים הם נתוני הדגמה. זו אינה מסעדה אמיתית ואינה שירות לבטיחות אלרגנים. השף הדיגיטלי משתמש בנתונים מובנים בשרת, ולא במודל בינה מלאכותית.</p>
+    <p class="visits" id="visits"></p>
+    <p class="credits">צילומים (Wikimedia Commons, בחיתוך):
+      <a href="https://commons.wikimedia.org/wiki/File:Pan_con_tomate_y_aceite,_desayuno_catal%C3%A1n.jpg">Jorgegdphoto.com</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Burrata_salad_from_PACI_Pasta_Bar_Sha_Tin.jpg">Peachyeung316</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Risotto_Champignons.jpg">PixelBrûlé</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Chocolate_dessert,_Hetschbach.jpg">Gerda Arendt</a> (CC BY-SA 4.0).
+      גופן: Frank Ruhl Libre (SIL OFL).</p>
+  </div>
+</footer>
+
+<template id="interact">
+  <button type="button" class="outline nut-button">יש בזה אגוזים?</button>
+  <p class="nut-answer" role="status"></p>
+  <div class="ask">
+    <h4>שאלו את השף</h4>
+    <label>מה תרצו לדעת?
+      <select>
+        <option value="nuts">יש בזה אגוזים?</option>
+        <option value="vegetarian">האם המנה צמחונית?</option>
+        <option value="gluten">האם המנה מכילה גלוטן?</option>
+        <option value="dairy">האם המנה מכילה מוצרי חלב?</option>
+        <option value="ingredients">מהם מרכיבי המנה?</option>
+        <option value="preparation_time">כמה זמן לוקח להכין אותה?</option>
+        <option value="recommendation">מה השף ממליץ לשלב עם המנה?</option>
+        <option value="story">מה הסיפור מאחורי המנה?</option>
+      </select>
+    </label>
+    <button type="button" class="send">שלחו שאלה למטבח</button>
+    <ol class="journey" data-state="idle" aria-hidden="true">
+      <li><i><svg viewBox="0 0 24 24"><path d="M3 9h18M6 9v11M18 9v11M9 9V6h6v3"/></svg></i>הסועד</li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i>המלצר</li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></i>המטבח</li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 1-8 4 4 0 0 1 8 0 4 4 0 1 1 1 8v6H7zM7 17h10"/></svg></i>תשובת השף</li>
+    </ol>
+    <p class="journey-status" role="status"></p>
+    <button type="button" class="outline retry" hidden>לנסות שוב</button>
+    <div class="ticket" hidden>
+      <p class="brand" lang="en">BEHIND THE PLATE</p>
+      <p class="kind" lang="en">KITCHEN TICKET</p>
+      <dl>
+        <dt>המנה</dt><dd class="t-dish"></dd>
+        <dt>השאלה</dt><dd class="t-question"></dd>
+        <dt>התשובה</dt><dd class="t-answer"></dd>
+      </dl>
+      <p class="note"></p>
+      <p class="sign">בתיאבון, השף.</p>
+    </div>
+  </div>
+</template>
+
+<script>
+"use strict";
+// Public address of the kitchen Worker (not a secret). Local runs use the local test server.
+const WORKER_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "http://127.0.0.1:8787"
+  : "https://behind-the-plate-kitchen.example.workers.dev";
+const TIMEOUT_MS = 10000;
+
+const $ = (selector, root = document) => root.querySelector(selector);
+
+function showBehindTheScenes(record) {
+  $("#behind-empty").hidden = true;
+  $("#behind-data").hidden = false;
+  $("#b-url").textContent = record.url;
+  $("#b-method").textContent = "GET";
+  $("#b-status").textContent = record.status;
+  $("#b-ms").textContent = record.ms;
+  $("#b-time").textContent = record.time;
+  $("#b-json").textContent = record.body;
+}
+
+/** One real request to the kitchen. Throws an Error with a Hebrew message on any failure. */
+async function askKitchen(url) {
+  const time = new Date().toLocaleString("he-IL");
+  const started = performance.now();
+  const took = () => Math.round(performance.now() - started);
+  let response;
+  let text;
+  try {
+    response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+    text = await response.text();
+  } catch (error) {
+    const reason = error.name === "TimeoutError" ? "המטבח לא ענה בזמן." : "אין כרגע קשר עם המטבח.";
+    showBehindTheScenes({ url, status: "לא התקבלה תשובה", ms: took(), time, body: `${error.name}: ${error.message}` });
+    throw new Error(reason);
+  }
+  const ms = took();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* handled below */ }
+  showBehindTheScenes({ url, status: response.status, ms, time, body: data ? JSON.stringify(data, null, 2) : text });
+  if (!response.ok || !data) throw new Error(data?.error ?? `המטבח החזיר שגיאה (${response.status}).`);
+  return data;
+}
+
+function wireDish(article) {
+  const dish = article.dataset.dish;
+  article.lastElementChild.append($("#interact").content.cloneNode(true));
+
+  const nutButton = $(".nut-button", article);
+  const nutAnswer = $(".nut-answer", article);
+  const ask = $(".ask", article);
+  ask.id = `ask-${dish}`;
+  const name = $("h3", article).textContent;
+  const select = $("select", ask);
+  const send = $(".send", ask);
+  const retry = $(".retry", ask);
+  const journey = $(".journey", ask);
+  const status = $(".journey-status", ask);
+  const ticket = $(".ticket", ask);
+  nutButton.setAttribute("aria-label", `יש בזה אגוזים? ${name}`);
+  send.setAttribute("aria-label", `שלחו שאלה למטבח על ${name}`);
+
+  // The mandatory interaction: the original ?dish=N interface.
+  nutButton.addEventListener("click", async () => {
+    nutButton.disabled = true;
+    nutAnswer.dataset.state = "loading";
+    nutAnswer.textContent = "המלצר בדרך למטבח…";
+    try {
+      const data = await askKitchen(`${WORKER_URL}/?dish=${dish}`);
+      if (String(data.dishId) !== dish) throw new Error("התקבלה תשובה על מנה אחרת.");
+      nutAnswer.dataset.state = "success";
+      nutAnswer.textContent = data.answer;
+    } catch (error) {
+      nutAnswer.dataset.state = "error";
+      nutAnswer.textContent = `${error.message} אפשר ללחוץ שוב.`;
+    } finally {
+      nutButton.disabled = false;
+    }
+  });
+
+  // Ask the chef. One request at a time per dish, so an old answer can never overwrite a newer one.
+  async function sendQuestion() {
+    if (send.disabled) return;
+    const question = select.value;
+    send.disabled = select.disabled = true;
+    retry.hidden = true;
+    ticket.hidden = true;
+    journey.dataset.state = "sending";
+    status.textContent = "השאלה בדרך למטבח…";
+    try {
+      const data = await askKitchen(`${WORKER_URL}/?dish=${dish}&question=${encodeURIComponent(question)}`);
+      if (String(data.dishId) !== dish || data.question !== question) throw new Error("התקבלה תשובה שלא תואמת לשאלה.");
+      $(".t-dish", ticket).textContent = data.dish;
+      $(".t-question", ticket).textContent = data.questionLabel;
+      $(".t-answer", ticket).textContent = data.answer;
+      $(".note", ticket).textContent = data.note;
+      ticket.hidden = false;
+      journey.dataset.state = "answered";
+      status.textContent = "השף ענה. הפתק מחכה לכם.";
+    } catch (error) {
+      journey.dataset.state = "failed";
+      status.textContent = error.message;
+      retry.hidden = false;
+    } finally {
+      send.disabled = select.disabled = false;
+    }
+  }
+  send.addEventListener("click", sendQuestion);
+  retry.addEventListener("click", sendQuestion);
+}
+
+document.querySelectorAll(".dish").forEach(wireDish);
+$("#behind-link").addEventListener("click", () => { $("#behind-details").open = true; });
+
+// Visit counter (Workers KV). Counts one load per browser tab; hidden if unavailable.
+(async () => {
+  try {
+    const counted = sessionStorage.getItem("counted");
+    const response = await fetch(`${WORKER_URL}/count`, { method: counted ? "GET" : "POST" });
+    if (!response.ok) return;
+    const { visits } = await response.json();
+    sessionStorage.setItem("counted", "1");
+    $("#visits").textContent = `מספר ביקורים במסעדה הדיגיטלית: ${visits.toLocaleString("he-IL")}`;
+  } catch { /* the counter is optional */ }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>THE SECRET KITCHEN · המטבח הסודי</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; box-sizing: border-box;
+         background: #2c351f; color: #262a1e; font: 1.05rem/1.7 "Segoe UI", "Arial Hebrew", Arial, sans-serif; }
+  main { width: min(32rem, 100%); background: #f6f1e7; padding: 2.25rem 1.5rem; box-sizing: border-box; text-align: center;
+         border: 1px solid #c9ab6d; outline: 1px solid #c9ab6d; outline-offset: 6px; }
+  h1 { margin: 0; font: 700 clamp(1.7rem, 7vw, 2.4rem)/1.2 "Frank Ruhl Libre", David, "Times New Roman", serif;
+       letter-spacing: .1em; direction: ltr; color: #2c351f; }
+  h2 { margin: .5rem 0 0; font: 400 1.15rem "Frank Ruhl Libre", David, "Times New Roman", serif; }
+  .required { margin: 1.5rem 0; padding: .9rem 0; border-block: 1px solid #c9ab6d; direction: ltr;
+              font: italic 700 1.3rem "Times New Roman", serif; }
+  .clock { margin: 0; direction: ltr; font: 700 clamp(2.6rem, 14vw, 3.6rem) "Times New Roman", serif;
+           font-variant-numeric: tabular-nums; color: #46542f; }
+  .date { margin: 0 0 1.25rem; color: #5c5f4f; }
+  .local { display: inline-block; margin: 0 0 .75rem; border: 1px solid #7a5d24; color: #7a5d24; padding: .15rem .8rem; font-size: .85rem; font-weight: 700; }
+  p.explain { margin: 0; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 lang="en">THE SECRET KITCHEN</h1>
+  <h2>המטבח הסודי של <span dir="ltr">BEHIND THE PLATE</span></h2>
+  <p class="required" lang="en">You are now inside my laptop</p>
+  <p class="clock" id="clock" aria-label="השעה"></p>
+  <p class="date" id="date"></p>
+  <p class="local">הדף מוגש ממחשב מקומי, לא מהענן</p>
+  <p class="explain">אם הגעתם לכאן מרחוק, זה בזכות מנהרה זמנית. ברגע שהיא נסגרת, דלת המטבח הסודי נסגרת איתה.</p>
+</main>
+<script>
+  const tick = () => {
+    const now = new Date();
+    document.getElementById("clock").textContent = now.toLocaleTimeString("he-IL", { hour12: false });
+    document.getElementById("date").textContent = now.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  };
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
